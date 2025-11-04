@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>診断結果 | Work Type MBTI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>診断結果（仮）</h1>
+    <p class="lead">※このページはステップ②用の仮レイアウトです。次のステップでタイプ判定ロジックを追加します。</p>
+  </header>
+
+  <section class="card">
+    <div id="resultBox">
+      <p>回答データを読み込み中...</p>
+    </div>
+    <a href="index.html" class="secondary">もう一度やる</a>
+  </section>
+
+  <script>
+    const el = document.getElementById("resultBox");
+    try {
+      const raw = localStorage.getItem("work_mbti_answers");
+      if (!raw) {
+        el.innerHTML = "<p>回答が見つかりませんでした。<a href='index.html'>診断ページ</a>に戻ってください。</p>";
+      } else {
+        const answers = JSON.parse(raw);
+        const keys = Object.keys(answers);
+        const answeredCount = keys.length;
+
+        // とりあえずの表示（次のステップでタイプ判定を実装）
+        const pre = document.createElement("pre");
+        pre.textContent = JSON.stringify(answers, null, 2);
+
+        el.innerHTML = `
+          <h2>受け取った回答：${answeredCount} / 20問</h2>
+          <p>（この表示は開発者向けの確認用です。次のステップで「あなたのタイプ」「向いている職業」「年収レンジ」などを表示します）</p>
+        `;
+        el.appendChild(pre);
+      }
+    } catch (e) {
+      el.innerHTML = "<p>読み込み時にエラーが発生しました。</p>";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work Type MBTI 診断</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Work Type MBTI 診断</h1>
+    <p class="lead">20問に七段階で答えてください（1=全く当てはまらない〜7=とても当てはまる）。</p>
+  </header>
+
+  <form id="quizForm" class="card">
+    <!-- ここにJSで1〜20の質問を自動挿入します -->
+    <div id="questions"></div>
+    <button type="submit" class="primary">結果を見る</button>
+  </form>
+
+  <script>
+    // 質問文（20問）
+    const questions = [
+      "仕事で困ったことがあると、まず誰かに相談するほうだ。",
+      "新しいチームや職場の環境にもすぐ馴染めるほうだ。",
+      "一人で黙々と進める時間がないとストレスを感じる。",
+      "打ち合わせなど、人と話す機会が多いほどモチベーションが上がる。",
+      "新しいアイデアを思いつくと、すぐ試してみたくなる。",
+      "決まった手順やルールの中で動くほうが落ち着く。",
+      "細かいチェックよりも、全体の流れを把握することを重視する。",
+      "長期的なビジョンよりも、目の前の仕事を確実に片づけたい。",
+      "仕事の判断では『正しいかどうか』を最優先する。",
+      "チームメンバーの気持ちを考えすぎて、自分の意見を言えないことがある。",
+      "ミスが起きたとき、まず原因を冷静に分析するほうだ。",
+      "『助け合い』よりも『自分の責任範囲』を明確にしたいと思う。",
+      "スケジュールが変更になると、少しイライラしてしまう。",
+      "突発的な仕事にも、すぐ気持ちを切り替えて対応できる。",
+      "遅刻や納期の遅れがあっても『なんとかなる』と思うことが多い。",
+      "計画を立てて、決めた順にタスクをこなすのが好きだ。",
+      "安定した給料よりも、自分の裁量で働ける自由がほしい。",
+      "成果が報われない職場にいると、すぐ転職を考える。",
+      "成長のためならリスクを取っても構わないと思う。",
+      "同じ会社で長く働くより、スキルを積み上げたい。"
+    ];
+
+    const questionsRoot = document.getElementById("questions");
+
+    // 質問のHTMLを生成（七段階評価）
+    questions.forEach((q, i) => {
+      const num = i + 1;
+      const wrapper = document.createElement("div");
+      wrapper.className = "question";
+
+      const p = document.createElement("p");
+      p.className = "qtext";
+      p.textContent = `${num}. ${q}`;
+      wrapper.appendChild(p);
+
+      const scale = document.createElement("div");
+      scale.className = "scale";
+
+      for (let score = 1; score <= 7; score++) {
+        const label = document.createElement("label");
+        label.className = "option";
+
+        const showText = (score === 1) ? "全く当てはまらない" :
+                         (score === 4) ? "どちらでもない" :
+                         (score === 7) ? "とても当てはまる" : "";
+
+        if (showText) {
+          const span = document.createElement("span");
+          span.className = "hint";
+          span.textContent = showText;
+          label.appendChild(span);
+        }
+
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = `q${num}`;
+        input.value = String(score);
+        input.required = true;
+        label.appendChild(input);
+
+        scale.appendChild(label);
+      }
+
+      wrapper.appendChild(scale);
+      questionsRoot.appendChild(wrapper);
+    });
+
+    // 送信時に localStorage へ保存して result.html に遷移
+    document.getElementById("quizForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const answers = {};
+      formData.forEach((value, key) => answers[key] = parseInt(value));
+      localStorage.setItem("work_mbti_answers", JSON.stringify(answers));
+      window.location.href = "result.html";
+    });
+  </script>
+</body>
+</html>
